@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from pepstudy import gitrepo, headers
+from pepstudy.config import NOT_A_PERSON, PERSON_ALIASES
 
 ACCEPTED, REJECTED, WITHDRAWN = DECIDED = ("prihvaćen", "odbijen", "povučen")
 DRAFT, DEFERRED, REPLACED, OUTSIDE = ("nacrt", "odgođen", "zamijenjen bez odluke", "izvan skupa")
@@ -139,6 +140,11 @@ def load() -> tuple[list[Proposal], Counter[str]]:
             raise ValueError(f"PEP {number}: povijest ne završava statusom iz snimke")
         resolution = fields.get("resolution", "")
         delegate = fields.get("pep-delegate") or fields.get("bdfl-delegate", "")
+        people = " ".join(fields.get(key, "") for key in ("author", "sponsor", "pep-delegate", "bdfl-delegate"))
+        notes["alias"] += any(name in people for name in PERSON_ALIASES)
+        notes["suffix"] += "Jr." in people
+        notes["not_a_person"] += any(name in people for name in NOT_A_PERSON)
+        notes["empty_delegate"] += ("pep-delegate" in fields or "bdfl-delegate" in fields) and not delegate
         proposals.append(
             Proposal(
                 number=number,

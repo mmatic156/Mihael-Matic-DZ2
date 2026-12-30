@@ -415,6 +415,10 @@ def quality(everything: list[Proposal], notes: Counter[str], history: dict[str, 
         "verzije": notes["versions"],
         "verzije.stari_status": notes["versions_renamed"],
         "verzije.bez_statusa": notes["versions_skipped"],
+        "alias": notes["alias"],
+        "sufiks": notes["suffix"],
+        "nije_osoba": notes["not_a_person"],
+        "prazan_delegat": notes["empty_delegate"],
         "commiti": history["commits"],
         "commiti.spajanja": history["commits_merge"],
         "commiti.razlika_datuma": history["commits_date_differs_week"],
@@ -484,7 +488,7 @@ def quality(everything: list[Proposal], notes: Counter[str], history: dict[str, 
 
 
 # Ručno provjereni PEP-ovi: različiti ishodi, razdoblja i vrste nepravilnosti.
-CHECKED = (215, 242, 308, 380, 572, 654, 708, 723, 820)
+CHECKED = (215, 242, 308, 380, 572, 654, 680, 708, 723, 820)
 
 
 def samples(everything: list[Proposal], out: Results) -> None:
