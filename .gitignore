@@ -1,0 +1,8 @@
+# Preuzeto: klon repozitorija koji se proučava
+/data/
+# Generirano: tablice, CSV i JSON
+/results/
+# Okruženje i predmemorije
+/.venv/
+__pycache__/
+.ruff_cache/

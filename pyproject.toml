@@ -1,0 +1,23 @@
+[project]
+name = "pepstudy"
+version = "1.0.0"
+description = "Tko odlučuje o promjenama jezika Python: analiza PEP procesa"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+allowed-confusables = ["–", "−"] # crtica i minus dio su hrvatskog teksta
+select = ["E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "RET", "PTH", "ARG", "DTZ", "PL", "RUF", "S", "D1"]
+ignore = [
+  "S603",    # git se poziva listom argumenata bez ljuske, a argumenti su konstante projekta
+  "S607",    # "git" se namjerno traži na PATH-u jer se putanja razlikuje među distribucijama
+  "PLR2004", # pragovi kao 730 dana i 10 autora objašnjeni su na mjestu uporabe
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D1"] # nazivi testova dovoljno opisuju što se provjerava
