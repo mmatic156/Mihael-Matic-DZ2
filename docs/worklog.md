@@ -85,3 +85,12 @@ git -C data/peps log e003f7d --no-merges --format='%cs %h %s' -G'^Status:' -- pe
   je ušao u repozitorij, ali s ranijim `Created`, pa je rečenica precizirana.
 - Provjereno je da se svaka poveznica iz izvještaja nalazi u [links.md](links.md) i da svaka stranica odgovara
   statusom 200.
+
+## 9. Provjera u čistom Linuxu
+
+- Korišten je službeni Ubuntu Base 24.04.5 uvezen kao privremena WSL distribucija, jer Docker nije bio dostupan.
+  Instalirani su samo alati iz README-a.
+- Repozitorij je kloniran i pokrenut kao običan korisnik, prema README-u.
+- Analiza, formatiranje, linter i testovi prošli su. Datoteke u `results/` imaju isti SHA-256 kao na Windowsima.
+- Izvan repozitorija zapisana je samo pipova predmemorija. Dopuštena je, ali je uputa ipak dopunjena opcijom
+  `--no-cache-dir`.

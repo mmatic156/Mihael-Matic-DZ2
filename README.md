@@ -33,11 +33,11 @@ prethodnika, a radno stablo ne koristi.
 
 | Alat | Verzija | Čemu služi |
 | --- | --- | --- |
-| Ubuntu | 24.04 | distribucija na kojoj je projekt testiran |
+| Ubuntu | 24.04.5 LTS | distribucija na kojoj je projekt testiran |
 | Python | 3.12.3 | analiza; koristi se samo standardna biblioteka |
 | python3-venv | 3.12.3 | izolirano okruženje za provjere kvalitete |
 | git | 2.43.0 | preuzimanje i čitanje repozitorija python/peps |
-| ca-certificates | iz distribucije | HTTPS veze prema GitHubu i PyPI-ju |
+| ca-certificates | 20261130ubuntu0.24.04.1 | HTTPS veze prema GitHubu i PyPI-ju |
 
 Ruff 0.17.8 jedina je vanjska biblioteka. Fiksiran je u [requirements.txt](requirements.txt) i nije potreban za analizu.
 Pri izgradnji kontejnera alati se instaliraju s `apt-get install python3 python3-venv git ca-certificates`.
@@ -68,7 +68,7 @@ Ako se nešto ne podudara, naredba ispiše koji je dokument u pitanju i završi 
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install --no-cache-dir -r requirements.txt
 .venv/bin/ruff format --check .
 .venv/bin/ruff check .
 python3 -m unittest
