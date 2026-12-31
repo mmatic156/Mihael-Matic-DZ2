@@ -587,7 +587,7 @@ da je implementacija spojena (1.2), ali se oznaka u praksi zna dodati i godinu k
 
 Prva promjena, delegati iz 2012., rasteretila je jednu osobu. Druga je nastala iz krize: BDFL se povukao
 odmah nakon teške rasprave o PEP-u 572 i napisao da se više ne želi toliko boriti za jedan PEP
-([poruka](https://mail.python.org/pipermail/python-committers/2018-July/005664.html)). Uže grlo i jedinstvena
+(1.3). Uže grlo i jedinstvena
 točka kvara bili su ista osoba. Da je sustav o njoj doista ovisio, pokazuje međurazdoblje bez
 ijednog novog Standards Track PEP-a (2.5).
 
@@ -602,7 +602,7 @@ nastavljaju istu logiku: ovlast se dijeli tijelima koja poznaju područje.
 - **Da, uz ogradu, za pristupačnost.** Novih je autora više, ali oni češće dolaze kao suautori, a udio PEP-ova
   isključivo novih autora nije porastao (2.5).
 - **Ne, za suzdržanost.** PEP 13 savjetuje Vijeću da radije odredi postupak nego da odlučuje o pojedinim PEP-ovima
-  ([PEP 13, Powers](https://github.com/python/peps/blob/e003f7d714e00bf9432f4caffe9b7f8e3a69282d/peps/pep-0013.rst#powers)). Izvan pakiranja delegat je i dalje rijetkost: 14,5 %<!--=delegat.bez.sc--> odluka bez teme i
+  (1.1). Izvan pakiranja delegat je i dalje rijetkost: 14,5 %<!--=delegat.bez.sc--> odluka bez teme i
   19,4 %<!--=delegat.Typing.sc--> odluka o tipovima (2.6). Osnivanje Packaging Councila 2026. može se čitati kao pokušaj da se to
   promijeni, ali je prerano da bi se učinak vidio u podacima.
 
